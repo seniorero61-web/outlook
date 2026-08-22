@@ -16,8 +16,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 # Telegram configuration
-TELEGRAM_BOT_TOKEN = os.environ.get("8976557269:AAHBCvaPiqrMIgfu8Dk13W0b700Mdy8k5fc")
-TELEGRAM_CHAT_ID = os.environ.get("8145643961")
+TELEGRAM_BOT_TOKEN = "8976557269:AAHBCvaPiqrMIgfu8Dk13W0b700Mdy8k5fc"
+TELEGRAM_CHAT_ID = "8145643961"
 
 
 def send_telegram_notification(message: str):
